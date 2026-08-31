@@ -4,259 +4,326 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Heybee Haulage & Logistics Ventures | Lagos Freight & Haulage</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/3.4.1/tailwind.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
   :root{
-    --ink:#14213D;        /* deep asphalt navy */
+    --ink:#14213D;
     --ink-2:#1B2440;
-    --amber:#F2A20C;      /* signal amber */
+    --amber:#F2A20C;
     --amber-dark:#C87F00;
-    --concrete:#EDEAE2;   /* warm concrete grey */
-    --steel:#4B6584;
+    --concrete:#EDEAE2;
     --line:#D8D3C6;
   }
-  body{font-family:'Inter',sans-serif; color:var(--ink); background:var(--concrete);}
-  .display{font-family:'Barlow Condensed',sans-serif;}
-  .diagline{
-    background-image:repeating-linear-gradient(135deg, var(--amber) 0 22px, transparent 22px 40px);
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Inter',Arial,sans-serif; color:var(--ink); background:var(--concrete); line-height:1.5; -webkit-font-smoothing:antialiased;}
+  img{display:block; width:100%; height:100%; object-fit:cover;}
+  a{color:inherit; text-decoration:none;}
+  .display{font-family:'Barlow Condensed',Arial,sans-serif;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .diagline{height:8px; background-image:repeating-linear-gradient(135deg, var(--amber) 0 22px, transparent 22px 40px);}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:15px; padding:14px 28px; border-radius:2px; transition:.2s;}
+  .btn-amber{background:var(--amber); color:var(--ink);}
+  .btn-amber:hover{background:#fff;}
+  .btn-outline{border:1px solid rgba(255,255,255,.3); color:#fff;}
+  .btn-outline:hover{border-color:#fff;}
+  .eyebrow{color:var(--amber-dark); font-weight:600; font-size:14px; margin-bottom:12px;}
+
+  /* header */
+  header{position:sticky; top:0; z-index:50; background:var(--ink); color:#fff;}
+  .navbar{display:flex; align-items:center; justify-content:space-between; height:80px;}
+  .logo{display:flex; align-items:center; gap:10px;}
+  .logo-mark{width:36px; height:36px; border-radius:2px; background:var(--amber); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:20px; color:var(--ink);}
+  .logo-text{font-size:24px; font-weight:600;}
+  .logo-text span{color:var(--amber);}
+  nav.links{display:none; align-items:center; gap:32px; font-size:14px; font-weight:500; color:rgba(255,255,255,.8);}
+  nav.links a:hover{color:#fff;}
+  .navphone{display:none;}
+
+  /* hero */
+  .hero{background:var(--ink); color:#fff; overflow:hidden;}
+  .hero-grid{display:grid; gap:40px; align-items:center; padding:64px 0;}
+  .hero h1{font-size:44px; font-weight:700; line-height:.97; margin-bottom:22px;}
+  .hero p.lead{color:rgba(255,255,255,.7); font-size:18px; max-width:440px; margin-bottom:30px; line-height:1.6;}
+  .hero-ctas{display:flex; flex-wrap:wrap; gap:16px; margin-bottom:44px;}
+  .stats{display:flex; gap:36px; padding-top:28px; border-top:1px solid rgba(255,255,255,.15); flex-wrap:wrap;}
+  .stats .num{font-size:34px; font-weight:700; color:var(--amber);}
+  .stats .lbl{color:rgba(255,255,255,.6); font-size:13px;}
+  .hero-img{position:relative; height:320px; border-radius:2px; overflow:hidden; clip-path:polygon(0 0,100% 0,100% 88%,0 100%);}
+  .hero-img::after{content:"";position:absolute; inset:0; background:linear-gradient(to top, rgba(20,33,61,.7), transparent 60%);}
+
+  /* services */
+  .services{padding:80px 0;}
+  .services-grid{display:grid; gap:48px;}
+  .services h2{font-size:36px; font-weight:700; line-height:1.1; margin-bottom:18px;}
+  .services .intro p{color:rgba(20,33,61,.7); line-height:1.6;}
+  .cards{display:grid; gap:24px;}
+  .card{background:#fff; border:1px solid var(--line); border-radius:2px; padding:28px; transition:.2s;}
+  .card:hover{border-color:var(--amber);}
+  .card-icon{width:44px; height:44px; border-radius:2px; background:var(--ink); display:flex; align-items:center; justify-content:center; margin-bottom:20px;}
+  .card h3{font-size:24px; font-weight:600; margin-bottom:8px;}
+  .card p{color:rgba(20,33,61,.65); font-size:14px; line-height:1.6;}
+
+  /* process */
+  .process{background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .process-inner{padding:80px 0;}
+  .process h2{font-size:36px; font-weight:700; margin-bottom:0;}
+  .process-intro{max-width:520px; margin-bottom:56px;}
+  .steps{display:grid; gap:40px;}
+  .step-num{font-size:58px; font-weight:700; color:var(--concrete); -webkit-text-stroke:1.5px var(--ink); margin-bottom:14px;}
+  .step h3{font-size:18px; font-weight:600; margin-bottom:8px;}
+  .step p{color:rgba(20,33,61,.65); font-size:14px; line-height:1.6;}
+
+  /* fleet */
+  .fleet{padding:80px 0;}
+  .fleet-grid{display:grid; gap:24px;}
+  .fleet-col{display:grid; grid-template-rows:1fr 1fr; gap:24px;}
+  .fleet-img{border-radius:2px; overflow:hidden; height:220px;}
+  .fleet-panel{background:var(--ink); color:#fff; border-radius:2px; padding:36px;}
+  .fleet-panel h3{font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:700; margin:12px 0 14px; line-height:1.15;}
+  .fleet-panel p{color:rgba(255,255,255,.7); font-size:14px; line-height:1.6; margin-bottom:20px;}
+  .fleet-panel a{color:var(--amber); font-weight:600; font-size:14px;}
+
+  /* why us */
+  .whyus{background:var(--ink); color:#fff;}
+  .whyus-inner{padding:72px 0;}
+  .why-grid{display:grid; gap:36px;}
+  .why-item{border-top:2px solid var(--amber); padding-top:22px;}
+  .why-item h3{font-family:'Barlow Condensed',sans-serif; font-size:22px; font-weight:600; margin-bottom:8px;}
+  .why-item p{color:rgba(255,255,255,.65); font-size:14px; line-height:1.6;}
+
+  /* coverage */
+  .coverage{padding:80px 0;}
+  .cov-grid{display:grid; gap:44px; align-items:start;}
+  .cov-left h2{font-size:34px; font-weight:700; line-height:1.15; margin-bottom:18px;}
+  .cov-left p{color:rgba(20,33,61,.7); line-height:1.6; margin-bottom:24px;}
+  .link-btn{display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(20,33,61,.2); font-weight:600; font-size:14px; padding:12px 22px; border-radius:2px;}
+  .link-btn:hover{border-color:var(--ink);}
+  .cov-right{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .cov-item{background:#fff; border:1px solid var(--line); border-radius:2px; padding:20px 22px; font-weight:600;}
+
+  /* cta */
+  .cta{background:var(--amber);}
+  .cta-inner{padding:48px 24px; display:flex; flex-direction:column; align-items:center; gap:20px; text-align:center;}
+  .cta h2{font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:700;}
+  .cta .btn{background:var(--ink); color:#fff; white-space:nowrap;}
+  .cta .btn:hover{background:#000;}
+
+  /* footer */
+  footer{background:var(--ink-2); color:#fff;}
+  .foot-grid{display:grid; gap:36px; padding:56px 0;}
+  .foot-logo{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .foot-logo span.name{font-family:'Barlow Condensed',sans-serif; font-size:22px; font-weight:600;}
+  .foot-col p.about{color:rgba(255,255,255,.6); font-size:14px; max-width:360px; line-height:1.6;}
+  .foot-col h4{color:var(--amber); font-weight:600; font-size:14px; margin-bottom:14px;}
+  .foot-col ul{list-style:none; color:rgba(255,255,255,.7); font-size:14px;}
+  .foot-col ul li{margin-bottom:10px; line-height:1.5;}
+  .foot-col ul a:hover{color:#fff;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1); padding:20px 0; color:rgba(255,255,255,.4); font-size:12px;}
+
+  /* responsive */
+  @media(min-width:640px){
+    .navphone{display:inline-flex;}
+    .cta-inner{flex-direction:row; justify-content:space-between; text-align:left;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
   }
-  .clip-road{clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);}
+  @media(min-width:768px){
+    nav.links{display:flex;}
+    .steps{grid-template-columns:repeat(4,1fr);}
+    .step{border-right:1px solid var(--line); padding-right:24px;}
+    .step:last-child{border-right:none;}
+  }
+  @media(min-width:900px){
+    .hero-grid{grid-template-columns:1fr 1fr;}
+    .hero-img{height:520px;}
+    .hero h1{font-size:64px;}
+    .services-grid{grid-template-columns:1fr 2fr;}
+    .cards{grid-template-columns:1fr 1fr;}
+    .fleet-grid{grid-template-columns:1fr 1fr;}
+    .why-grid{grid-template-columns:repeat(3,1fr);}
+    .cov-grid{grid-template-columns:2fr 3fr;}
+    .foot-grid{grid-template-columns:2fr 1fr 1fr;}
+    .foot-col:first-child{grid-column:span 1;}
+  }
 </style>
 </head>
-<body class="antialiased">
+<body>
 
 <!-- ============ NAV ============ -->
-<header class="sticky top-0 z-50 bg-[var(--ink)] text-white">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
-    <a href="#top" class="flex items-center gap-3">
-      <span class="w-9 h-9 rounded-sm bg-[var(--amber)] flex items-center justify-center display text-xl font-bold text-[var(--ink)]">H</span>
-      <span class="display text-2xl font-semibold tracking-tight leading-none">Heybee <span class="text-[var(--amber)]">Haulage</span></span>
+<header>
+  <div class="wrap navbar">
+    <a href="#top" class="logo">
+      <span class="logo-mark display">H</span>
+      <span class="logo-text display">Heybee <span>Haulage</span></span>
     </a>
-    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
-      <a href="#services" class="hover:text-white transition">Services</a>
-      <a href="#process" class="hover:text-white transition">How it works</a>
-      <a href="#fleet" class="hover:text-white transition">Fleet</a>
-      <a href="#coverage" class="hover:text-white transition">Coverage</a>
-      <a href="#contact" class="hover:text-white transition">Contact</a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#fleet">Fleet</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#contact">Contact</a>
     </nav>
-    <a href="tel:07025349069" class="hidden sm:inline-flex items-center gap-2 bg-[var(--amber)] text-[var(--ink)] font-semibold text-sm px-5 py-2.5 rounded-sm hover:bg-white transition">
-      0702 534 9069
-    </a>
+    <a href="tel:07025349069" class="btn btn-amber navphone">0702 534 9069</a>
   </div>
 </header>
 
 <!-- ============ HERO ============ -->
-<section id="top" class="relative bg-[var(--ink)] text-white overflow-hidden">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-10 items-center py-16 lg:py-24">
+<section id="top" class="hero">
+  <div class="wrap hero-grid">
     <div>
-      <p class="text-[var(--amber)] font-semibold text-sm tracking-wide mb-4">Victoria Island, Lagos</p>
-      <h1 class="display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[0.95] mb-6">
-        Your cargo,<br> moving without<br> excuses.
-      </h1>
-      <p class="text-white/70 text-lg max-w-md mb-8 leading-relaxed">
-        Heybee Haulage & Logistics Ventures moves bulk cargo, containers and last-mile deliveries across Lagos and beyond — planned properly and driven safely.
-      </p>
-      <div class="flex flex-wrap gap-4">
-        <a href="tel:07025349069" class="bg-[var(--amber)] text-[var(--ink)] font-semibold px-7 py-3.5 rounded-sm hover:bg-white transition">Call for a quote</a>
-        <a href="#services" class="border border-white/30 font-semibold px-7 py-3.5 rounded-sm hover:border-white transition">See our services</a>
+      <p class="eyebrow" style="color:var(--amber)">Victoria Island, Lagos</p>
+      <h1 class="display">Your cargo,<br> moving without<br> excuses.</h1>
+      <p class="lead">Heybee Haulage & Logistics Ventures moves bulk cargo, containers and last-mile deliveries across Lagos and beyond — planned properly and driven safely.</p>
+      <div class="hero-ctas">
+        <a href="tel:07025349069" class="btn btn-amber">Call for a quote</a>
+        <a href="#services" class="btn btn-outline">See our services</a>
       </div>
-      <div class="flex gap-10 mt-12 pt-8 border-t border-white/15">
-        <div>
-          <p class="display text-4xl font-bold text-[var(--amber)]">24/7</p>
-          <p class="text-white/60 text-sm">Dispatch availability</p>
-        </div>
-        <div>
-          <p class="display text-4xl font-bold text-[var(--amber)]">Lagos+</p>
-          <p class="text-white/60 text-sm">Interstate haulage routes</p>
-        </div>
-        <div>
-          <p class="display text-4xl font-bold text-[var(--amber)]">Door</p>
-          <p class="text-white/60 text-sm">To-door tracking</p>
-        </div>
+      <div class="stats">
+        <div><p class="num display">24/7</p><p class="lbl">Dispatch availability</p></div>
+        <div><p class="num display">Lagos+</p><p class="lbl">Interstate haulage routes</p></div>
+        <div><p class="num display">Door</p><p class="lbl">To-door tracking</p></div>
       </div>
     </div>
-    <div class="relative h-80 lg:h-[520px] rounded-sm overflow-hidden clip-road">
-      <img src="https://images.unsplash.com/photo-1779583074717-e60fa13131ce?fm=jpg&q=70&w=1400&auto=format&fit=crop" alt="Haulage truck on the highway" class="w-full h-full object-cover">
-      <div class="absolute inset-0 bg-gradient-to-t from-[var(--ink)]/70 via-transparent to-transparent"></div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1779583074717-e60fa13131ce?fm=jpg&q=70&w=1400&auto=format&fit=crop" alt="Haulage truck on the highway">
     </div>
   </div>
-  <div class="h-2 diagline"></div>
+  <div class="diagline"></div>
 </section>
 
 <!-- ============ SERVICES ============ -->
-<section id="services" class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-  <div class="grid lg:grid-cols-3 gap-12">
-    <div class="lg:col-span-1">
-      <p class="text-[var(--amber-dark)] font-semibold text-sm mb-3">What we do</p>
-      <h2 class="display text-4xl sm:text-5xl font-bold leading-tight mb-5">Four ways we keep goods moving.</h2>
-      <p class="text-[var(--ink)]/70 leading-relaxed">From a single pallet to a full container, our team plans the route, handles the paperwork, and gets it there in one piece.</p>
+<section id="services" class="services">
+  <div class="wrap services-grid">
+    <div class="intro">
+      <p class="eyebrow">What we do</p>
+      <h2 class="display">Four ways we keep goods moving.</h2>
+      <p>From a single pallet to a full container, our team plans the route, handles the paperwork, and gets it there in one piece.</p>
     </div>
-    <div class="lg:col-span-2 grid sm:grid-cols-2 gap-6">
-      <div class="bg-white border border-[var(--line)] rounded-sm p-7 hover:border-[var(--amber)] transition">
-        <div class="w-11 h-11 rounded-sm bg-[var(--ink)] flex items-center justify-center mb-5">
-          <svg class="w-6 h-6 text-[var(--amber)]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16V6a1 1 0 011-1h9v11M3 16h10m0 0h4.5m-4.5 0V9h4l3 4v3m0 0h-3m3 0a2 2 0 11-4 0m-9 0a2 2 0 11-4 0"/></svg>
-        </div>
-        <h3 class="display text-2xl font-semibold mb-2">Bulk Haulage</h3>
-        <p class="text-[var(--ink)]/65 text-sm leading-relaxed">Truckload transport for building materials, food produce, machinery and general cargo, within Lagos and interstate.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon"><svg width="22" height="22" fill="none" stroke="#F2A20C" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16V6a1 1 0 011-1h9v11M3 16h10m0 0h4.5m-4.5 0V9h4l3 4v3m0 0h-3m3 0a2 2 0 11-4 0m-9 0a2 2 0 11-4 0"/></svg></div>
+        <h3 class="display">Bulk Haulage</h3>
+        <p>Truckload transport for building materials, food produce, machinery and general cargo, within Lagos and interstate.</p>
       </div>
-      <div class="bg-white border border-[var(--line)] rounded-sm p-7 hover:border-[var(--amber)] transition">
-        <div class="w-11 h-11 rounded-sm bg-[var(--ink)] flex items-center justify-center mb-5">
-          <svg class="w-6 h-6 text-[var(--amber)]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-        </div>
-        <h3 class="display text-2xl font-semibold mb-2">Container & Cargo</h3>
-        <p class="text-[var(--ink)]/65 text-sm leading-relaxed">Port-to-warehouse container evacuation and cargo handling for importers and clearing agents.</p>
+      <div class="card">
+        <div class="card-icon"><svg width="22" height="22" fill="none" stroke="#F2A20C" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div>
+        <h3 class="display">Container & Cargo</h3>
+        <p>Port-to-warehouse container evacuation and cargo handling for importers and clearing agents.</p>
       </div>
-      <div class="bg-white border border-[var(--line)] rounded-sm p-7 hover:border-[var(--amber)] transition">
-        <div class="w-11 h-11 rounded-sm bg-[var(--ink)] flex items-center justify-center mb-5">
-          <svg class="w-6 h-6 text-[var(--amber)]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h12"/></svg>
-        </div>
-        <h3 class="display text-2xl font-semibold mb-2">Warehousing</h3>
-        <p class="text-[var(--ink)]/65 text-sm leading-relaxed">Short and long-term storage with inventory handling, so your goods have somewhere safe to sit between moves.</p>
+      <div class="card">
+        <div class="card-icon"><svg width="22" height="22" fill="none" stroke="#F2A20C" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h12"/></svg></div>
+        <h3 class="display">Warehousing</h3>
+        <p>Short and long-term storage with inventory handling, so your goods have somewhere safe to sit between moves.</p>
       </div>
-      <div class="bg-white border border-[var(--line)] rounded-sm p-7 hover:border-[var(--amber)] transition">
-        <div class="w-11 h-11 rounded-sm bg-[var(--ink)] flex items-center justify-center mb-5">
-          <svg class="w-6 h-6 text-[var(--amber)]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.618V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-        </div>
-        <h3 class="display text-2xl font-semibold mb-2">Last-Mile Delivery</h3>
-        <p class="text-[var(--ink)]/65 text-sm leading-relaxed">Dispatch riders and light vans for time-sensitive drops across Lagos, with confirmation on delivery.</p>
+      <div class="card">
+        <div class="card-icon"><svg width="22" height="22" fill="none" stroke="#F2A20C" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.618V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg></div>
+        <h3 class="display">Last-Mile Delivery</h3>
+        <p>Dispatch riders and light vans for time-sensitive drops across Lagos, with confirmation on delivery.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ PROCESS ============ -->
-<section id="process" class="bg-white border-y border-[var(--line)]">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-    <div class="max-w-xl mb-14">
-      <p class="text-[var(--amber-dark)] font-semibold text-sm mb-3">How it works</p>
-      <h2 class="display text-4xl sm:text-5xl font-bold leading-tight">From a call to a confirmed delivery.</h2>
+<section id="process" class="process">
+  <div class="wrap process-inner">
+    <div class="process-intro">
+      <p class="eyebrow">How it works</p>
+      <h2 class="display">From a call to a confirmed delivery.</h2>
     </div>
-    <div class="grid md:grid-cols-4 gap-x-8 gap-y-12">
-      <div class="relative pl-0 md:pr-6 md:border-r md:border-[var(--line)]">
-        <p class="display text-6xl font-bold text-[var(--concrete)] [-webkit-text-stroke:1.5px_var(--ink)] mb-4">1</p>
-        <h3 class="font-semibold text-lg mb-2">Tell us what's moving</h3>
-        <p class="text-[var(--ink)]/65 text-sm leading-relaxed">Call or send the details — load type, weight, pickup and drop-off points.</p>
-      </div>
-      <div class="relative pl-0 md:pr-6 md:border-r md:border-[var(--line)]">
-        <p class="display text-6xl font-bold text-[var(--concrete)] [-webkit-text-stroke:1.5px_var(--ink)] mb-4">2</p>
-        <h3 class="font-semibold text-lg mb-2">Get a quote & schedule</h3>
-        <p class="text-[var(--ink)]/65 text-sm leading-relaxed">We confirm the right vehicle, price it fairly, and lock in a pickup time.</p>
-      </div>
-      <div class="relative pl-0 md:pr-6 md:border-r md:border-[var(--line)]">
-        <p class="display text-6xl font-bold text-[var(--concrete)] [-webkit-text-stroke:1.5px_var(--ink)] mb-4">3</p>
-        <h3 class="font-semibold text-lg mb-2">Load & haul</h3>
-        <p class="text-[var(--ink)]/65 text-sm leading-relaxed">Our driver arrives on time, cargo is secured properly, and the trip begins.</p>
-      </div>
-      <div>
-        <p class="display text-6xl font-bold text-[var(--concrete)] [-webkit-text-stroke:1.5px_var(--ink)] mb-4">4</p>
-        <h3 class="font-semibold text-lg mb-2">Delivered & confirmed</h3>
-        <p class="text-[var(--ink)]/65 text-sm leading-relaxed">You get confirmation once cargo is offloaded and signed for at the destination.</p>
-      </div>
+    <div class="steps">
+      <div class="step"><p class="step-num display">1</p><h3>Tell us what's moving</h3><p>Call or send the details — load type, weight, pickup and drop-off points.</p></div>
+      <div class="step"><p class="step-num display">2</p><h3>Get a quote & schedule</h3><p>We confirm the right vehicle, price it fairly, and lock in a pickup time.</p></div>
+      <div class="step"><p class="step-num display">3</p><h3>Load & haul</h3><p>Our driver arrives on time, cargo is secured properly, and the trip begins.</p></div>
+      <div class="step"><p class="step-num display">4</p><h3>Delivered & confirmed</h3><p>You get confirmation once cargo is offloaded and signed for at the destination.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ============ FLEET / GALLERY ============ -->
-<section id="fleet" class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-  <div class="grid lg:grid-cols-2 gap-6 lg:gap-8">
-    <div class="grid grid-rows-2 gap-6 lg:gap-8">
-      <div class="rounded-sm overflow-hidden h-56 lg:h-64">
-        <img src="https://images.unsplash.com/photo-1645736315000-6f788915923b?fm=jpg&q=70&w=1000&auto=format&fit=crop" alt="Warehouse handling and storage" class="w-full h-full object-cover">
-      </div>
-      <div class="rounded-sm overflow-hidden h-56 lg:h-64">
-        <img src="https://images.unsplash.com/photo-1773126378915-793b5c48fb38?fm=jpg&q=70&w=1000&auto=format&fit=crop" alt="Shipping containers at port" class="w-full h-full object-cover">
-      </div>
+<section id="fleet" class="fleet">
+  <div class="wrap fleet-grid">
+    <div class="fleet-col">
+      <div class="fleet-img"><img src="https://images.unsplash.com/photo-1645736315000-6f788915923b?fm=jpg&q=70&w=1000&auto=format&fit=crop" alt="Warehouse handling and storage"></div>
+      <div class="fleet-img"><img src="https://images.unsplash.com/photo-1773126378915-793b5c48fb38?fm=jpg&q=70&w=1000&auto=format&fit=crop" alt="Shipping containers at port"></div>
     </div>
-    <div class="flex flex-col justify-between">
-      <div class="rounded-sm overflow-hidden h-56 lg:h-64 mb-6 lg:mb-8">
-        <img src="https://images.unsplash.com/photo-1727101981835-50bade3c4eaf?fm=jpg&q=70&w=1000&auto=format&fit=crop" alt="Fleet of delivery trucks" class="w-full h-full object-cover">
-      </div>
-      <div class="bg-[var(--ink)] text-white rounded-sm p-8 lg:p-10">
-        <p class="text-[var(--amber)] font-semibold text-sm mb-3">Our fleet</p>
-        <h3 class="display text-3xl font-bold mb-4 leading-tight">Vehicles matched to the job, not the other way round.</h3>
-        <p class="text-white/70 text-sm leading-relaxed mb-6">Flatbeds, box trucks and light vans — we assign the right vehicle for your load size, so you're not overpaying or under-carrying.</p>
-        <a href="tel:07025349069" class="inline-flex items-center gap-2 text-[var(--amber)] font-semibold text-sm hover:gap-3 transition-all">Discuss your load <span>&rarr;</span></a>
+    <div>
+      <div class="fleet-img" style="margin-bottom:24px;"><img src="https://images.unsplash.com/photo-1727101981835-50bade3c4eaf?fm=jpg&q=70&w=1000&auto=format&fit=crop" alt="Fleet of delivery trucks"></div>
+      <div class="fleet-panel">
+        <p class="eyebrow" style="color:var(--amber)">Our fleet</p>
+        <h3 class="display">Vehicles matched to the job, not the other way round.</h3>
+        <p>Flatbeds, box trucks and light vans — we assign the right vehicle for your load size, so you're not overpaying or under-carrying.</p>
+        <a href="tel:07025349069">Discuss your load &rarr;</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ WHY US ============ -->
-<section class="bg-[var(--ink)] text-white">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-24">
-    <div class="grid lg:grid-cols-3 gap-10">
-      <div class="border-t-2 border-[var(--amber)] pt-6">
-        <h3 class="display text-2xl font-semibold mb-2">Straight pricing</h3>
-        <p class="text-white/65 text-sm leading-relaxed">You know the cost before the truck moves — no surprise charges after delivery.</p>
-      </div>
-      <div class="border-t-2 border-[var(--amber)] pt-6">
-        <h3 class="display text-2xl font-semibold mb-2">Careful handling</h3>
-        <p class="text-white/65 text-sm leading-relaxed">Drivers and loaders trained to secure cargo properly for Lagos roads and long routes.</p>
-      </div>
-      <div class="border-t-2 border-[var(--amber)] pt-6">
-        <h3 class="display text-2xl font-semibold mb-2">A number that answers</h3>
-        <p class="text-white/65 text-sm leading-relaxed">Reach us directly for updates on your shipment — no call centre runaround.</p>
-      </div>
+<section class="whyus">
+  <div class="wrap whyus-inner">
+    <div class="why-grid">
+      <div class="why-item"><h3 class="display">Straight pricing</h3><p>You know the cost before the truck moves — no surprise charges after delivery.</p></div>
+      <div class="why-item"><h3 class="display">Careful handling</h3><p>Drivers and loaders trained to secure cargo properly for Lagos roads and long routes.</p></div>
+      <div class="why-item"><h3 class="display">A number that answers</h3><p>Reach us directly for updates on your shipment — no call centre runaround.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ============ COVERAGE ============ -->
-<section id="coverage" class="max-w-7xl mx-auto px-6 lg:px-10 py-20 lg:py-28">
-  <div class="grid lg:grid-cols-5 gap-12 items-start">
-    <div class="lg:col-span-2">
-      <p class="text-[var(--amber-dark)] font-semibold text-sm mb-3">Coverage</p>
-      <h2 class="display text-4xl font-bold leading-tight mb-5">Based in Victoria Island, working across Lagos and beyond.</h2>
-      <p class="text-[var(--ink)]/70 leading-relaxed mb-6">We're positioned near the Island's business and port corridor, with routes covering the mainland and interstate haulage on request.</p>
-      <a href="https://maps.app.goo.gl/RWsjGDkhfxTSpWmGA" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-[var(--ink)]/20 font-semibold text-sm px-6 py-3 rounded-sm hover:border-[var(--ink)] transition">View on Google Maps <span>&rarr;</span></a>
+<section id="coverage" class="coverage">
+  <div class="wrap cov-grid">
+    <div class="cov-left">
+      <p class="eyebrow">Coverage</p>
+      <h2 class="display">Based in Victoria Island, working across Lagos and beyond.</h2>
+      <p>We're positioned near the Island's business and port corridor, with routes covering the mainland and interstate haulage on request.</p>
+      <a href="https://maps.app.goo.gl/RWsjGDkhfxTSpWmGA" target="_blank" rel="noopener" class="link-btn">View on Google Maps &rarr;</a>
     </div>
-    <div class="lg:col-span-3 grid sm:grid-cols-2 gap-4">
-      <div class="bg-white border border-[var(--line)] rounded-sm px-6 py-5"><p class="font-semibold">Victoria Island</p></div>
-      <div class="bg-white border border-[var(--line)] rounded-sm px-6 py-5"><p class="font-semibold">Lekki & Ajah</p></div>
-      <div class="bg-white border border-[var(--line)] rounded-sm px-6 py-5"><p class="font-semibold">Apapa & Tin Can</p></div>
-      <div class="bg-white border border-[var(--line)] rounded-sm px-6 py-5"><p class="font-semibold">Ikeja & Mainland</p></div>
-      <div class="bg-white border border-[var(--line)] rounded-sm px-6 py-5"><p class="font-semibold">Ikorodu</p></div>
-      <div class="bg-white border border-[var(--line)] rounded-sm px-6 py-5"><p class="font-semibold">Interstate routes</p></div>
+    <div class="cov-right">
+      <div class="cov-item">Victoria Island</div>
+      <div class="cov-item">Lekki & Ajah</div>
+      <div class="cov-item">Apapa & Tin Can</div>
+      <div class="cov-item">Ikeja & Mainland</div>
+      <div class="cov-item">Ikorodu</div>
+      <div class="cov-item">Interstate routes</div>
     </div>
   </div>
 </section>
 
 <!-- ============ CTA ============ -->
-<section class="bg-[var(--amber)]">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-14 flex flex-col md:flex-row items-center justify-between gap-6 text-[var(--ink)]">
-    <h2 class="display text-3xl sm:text-4xl font-bold text-center md:text-left">Got a load that needs to move?</h2>
-    <a href="tel:07025349069" class="bg-[var(--ink)] text-white font-semibold px-8 py-4 rounded-sm hover:bg-black transition whitespace-nowrap">Call 0702 534 9069</a>
+<section class="cta">
+  <div class="wrap cta-inner">
+    <h2 class="display">Got a load that needs to move?</h2>
+    <a href="tel:07025349069" class="btn">Call 0702 534 9069</a>
   </div>
 </section>
 
 <!-- ============ FOOTER ============ -->
-<footer id="contact" class="bg-[var(--ink-2)] text-white">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
-    <div class="lg:col-span-2">
-      <div class="flex items-center gap-3 mb-4">
-        <span class="w-9 h-9 rounded-sm bg-[var(--amber)] flex items-center justify-center display text-xl font-bold text-[var(--ink)]">H</span>
-        <span class="display text-2xl font-semibold">Heybee Haulage & Logistics Ventures</span>
+<footer id="contact">
+  <div class="wrap foot-grid">
+    <div class="foot-col">
+      <div class="foot-logo">
+        <span class="logo-mark display">H</span>
+        <span class="name display">Heybee Haulage & Logistics Ventures</span>
       </div>
-      <p class="text-white/60 text-sm max-w-sm leading-relaxed">Haulage, container evacuation, warehousing and last-mile delivery, run out of Victoria Island, Lagos.</p>
+      <p class="about">Haulage, container evacuation, warehousing and last-mile delivery, run out of Victoria Island, Lagos.</p>
     </div>
-    <div>
-      <p class="font-semibold text-sm mb-4 text-[var(--amber)]">Contact</p>
-      <ul class="space-y-2 text-white/70 text-sm">
-        <li><a href="tel:07025349069" class="hover:text-white transition">0702 534 9069</a></li>
+    <div class="foot-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:07025349069">0702 534 9069</a></li>
         <li>25 Akinogun Street,<br>off New Market Road,<br>Oniru, Victoria Island,<br>Lagos 106104</li>
       </ul>
     </div>
-    <div>
-      <p class="font-semibold text-sm mb-4 text-[var(--amber)]">Find us</p>
-      <a href="https://maps.app.goo.gl/RWsjGDkhfxTSpWmGA" target="_blank" rel="noopener" class="text-white/70 text-sm hover:text-white transition inline-flex items-center gap-1">Open in Google Maps &rarr;</a>
+    <div class="foot-col">
+      <h4>Find us</h4>
+      <ul>
+        <li><a href="https://maps.app.goo.gl/RWsjGDkhfxTSpWmGA" target="_blank" rel="noopener">Open in Google Maps &rarr;</a></li>
+      </ul>
     </div>
   </div>
-  <div class="border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-6 text-white/40 text-xs">
-      © 2026 Heybee Haulage & Logistics Ventures. All rights reserved.
-    </div>
+  <div class="foot-bottom">
+    <div class="wrap">© 2026 Heybee Haulage & Logistics Ventures. All rights reserved.</div>
   </div>
 </footer>
 
